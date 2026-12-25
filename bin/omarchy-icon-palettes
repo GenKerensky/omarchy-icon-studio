@@ -1,0 +1,75 @@
+#!/bin/bash
+
+# Print the icon role colors of every installed Omarchy theme as JSON, with a
+# "Design colors" palette first: Tokyo Night's roles, each nudged until no two
+# roles share a hex, so a drawing in them can be turned back into {{ role }}
+# placeholders exactly. The VectorCraft panel and omarchy-icon-tpl read this.
+
+set -euo pipefail
+
+ROLES=(icon_main icon_main_end icon_mark icon_paper icon_body icon_edge icon_ink icon_shadow icon_contrast icon_red icon_orange)
+THEMES_DIRS=("${OMARCHY_PATH:-/usr/share/omarchy}/themes" "$HOME/.config/omarchy/themes")
+
+# key<TAB>value lines of a theme's icon roles, its background and its mode.
+roles_of() {
+  local colors=$1/colors.toml
+  [[ -f $colors ]] || return 1
+  {
+    { omarchy-theme-color --file "$colors" --all; omarchy-theme-color --file "$colors" --raw | sed 's/^/raw_/'; } | omarchy-theme-icon-palette
+    printf 'background\t%s\n' "$(omarchy-theme-color --file "$colors" background)"
+    printf 'mode\t%s\n' "$(omarchy-theme-color --file "$colors" mode 2>/dev/null || echo dark)"
+  }
+}
+
+declare -A seen=()
+{
+  for dir in "${THEMES_DIRS[@]}"; do
+    for theme in "$dir"/*/; do
+      theme=${theme%/}
+      slug=${theme##*/}
+      [[ -n ${seen[$slug]:-} ]] && continue
+      lines=$(roles_of "$theme") || continue
+      # A theme whose colors can't be read draws no icons in Omarchy either.
+      grep -q '^icon_main' <<<"$lines" || continue
+      seen[$slug]=1
+      printf '%s\n' "$lines" | sed "s/^/$slug\t/"
+    done
+  done
+} | python3 -c '
+import json, sys
+
+roles = sys.argv[1:]
+themes = {}
+for line in sys.stdin:
+    slug, key, value = line.rstrip("\n").split("\t")
+    themes.setdefault(slug, {})[key] = value
+
+def title(slug):
+    return " ".join(w.capitalize() for w in slug.replace("_", "-").split("-"))
+
+def nudge(hexcolor, taken):
+    r, g, b = (int(hexcolor[i:i + 2], 16) for i in (1, 3, 5))
+    step = 1
+    while True:
+        c = "#%02x%02x%02x" % (r, g, min(255, b + step) if b + step <= 255 else max(0, b - step))
+        if c not in taken:
+            return c
+        step += 1
+
+base = themes.get("tokyo-night") or next(iter(themes.values()))
+design, taken = {}, set()
+for role in roles:
+    c = base[role].lower()
+    if c in taken:
+        c = nudge(c, taken)
+    taken.add(c)
+    design[role] = c
+
+out = [{"slug": "design", "name": "Design colors", "mode": "dark", "background": base["background"].lower(), "roles": design}]
+for slug in sorted(themes):
+    t = themes[slug]
+    out.append({"slug": slug, "name": title(slug), "mode": t.get("mode", "dark"),
+                "background": t["background"].lower(), "roles": {r: t[r].lower() for r in roles}})
+json.dump({"roles": roles, "palettes": out}, sys.stdout, indent=1)
+print()
+' "${ROLES[@]}"

@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Turn an SVG drawn in the Design colors into an Omarchy .svg.tpl, and back.
+
+  omarchy-icon-tpl to-tpl icon.svg [out.svg.tpl]   design hexes -> {{ icon_* }}
+  omarchy-icon-tpl to-svg icon.svg.tpl [out.svg]   {{ icon_* }} -> design hexes
+
+The Design colors are the first palette in palettes.json (bin/omarchy-icon-palettes):
+Tokyo Night's icon roles with no two alike, which is also what the Inkscape palette
+"Omarchy icon roles" and VectorCraft's Omarchy Icon Colors panel draw in.
+"""
+
+import json
+import os
+import re
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.realpath(__file__))
+
+
+def design_palette():
+    path = os.path.join(HERE, "..", "palettes.json")
+    if os.path.exists(path):
+        with open(path) as f:
+            data = json.load(f)
+    else:
+        out = subprocess.run([os.path.join(HERE, "omarchy-icon-palettes")], check=True, capture_output=True, text=True)
+        data = json.loads(out.stdout)
+    return data["palettes"][0]["roles"]
+
+
+def warn(msg):
+    print(f"warning: {msg}", file=sys.stderr)
+
+
+HEX = re.compile(r"(?<!url\()#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9a-zA-Z_-])")
+RGB = re.compile(r"rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)")
+
+
+def expand(h):
+    h = h.lower()
+    return "#" + ("".join(c * 2 for c in h) if len(h) == 3 else h)
+
+
+def clean(svg):
+    """Drop what editors add that an icon doesn't need."""
+    svg = re.sub(r"<\?xml[^>]*\?>\s*", "", svg)
+    svg = re.sub(r"<!--.*?-->\s*", "", svg, flags=re.S)
+    # VectorCraft writes the artboard's background as its own group.
+    svg = re.sub(r'\s*<g id="Artboard_Fill"[^>]*>.*?</g>', "", svg, flags=re.S)
+    # Inkscape's own elements and attributes.
+    svg = re.sub(r"\s*<sodipodi:namedview\b.*?(/>|</sodipodi:namedview>)", "", svg, flags=re.S)
+    svg = re.sub(r"\s*<metadata\b.*?</metadata>", "", svg, flags=re.S)
+    svg = re.sub(r'\s+(inkscape|sodipodi):[\w-]+="[^"]*"', "", svg)
+    svg = re.sub(r'\s+xmlns:(inkscape|sodipodi|rdf|cc|dc)="[^"]*"', "", svg)
+    return svg.strip() + "\n"
+
+
+def check(svg):
+    for pattern, what in [
+        (r"clip-path", "clip-path (QtSvg ignores it: the dock and launcher draw the clipped parts)"),
+        (r"<mask\b|\bmask=", "a mask (QtSvg ignores it)"),
+        (r"<filter\b|\bfilter=", "a filter such as a blur or drop shadow (QtSvg ignores it)"),
+        (r"<text\b", "text (convert it to paths: fonts differ between machines)"),
+        (r"<image\b", "an embedded image (it can't follow the theme)"),
+    ]:
+        if re.search(pattern, svg):
+            warn(f"the icon uses {what}")
+    m = re.search(r'viewBox="([^"]*)"', svg)
+    if not m or m.group(1).split() != ["0", "0", "512", "512"]:
+        warn("Omarchy's icons use a 512 x 512 viewBox")
+
+
+def to_tpl(src, dst):
+    roles = {hexcolor: role for role, hexcolor in reversed(list(design_palette().items()))}
+    with open(src) as f:
+        svg = clean(f.read())
+    unmapped = set()
+
+    def role_of(hexcolor):
+        if hexcolor in roles:
+            return "{{ " + roles[hexcolor] + " }}"
+        unmapped.add(hexcolor)
+        return hexcolor
+
+    svg = RGB.sub(lambda m: role_of("#%02x%02x%02x" % tuple(min(255, int(v)) for v in m.groups())), svg)
+    svg = HEX.sub(lambda m: role_of(expand(m.group(1))), svg)
+    check(svg)
+    if unmapped:
+        warn("these colors are not Design colors and stay the same in every theme: " + ", ".join(sorted(unmapped)))
+    with open(dst, "w") as f:
+        f.write(svg)
+    print(dst)
+
+
+def to_svg(src, dst):
+    palette = design_palette()
+    with open(src) as f:
+        svg = f.read()
+    other = set()
+
+    def fill(m):
+        key = m.group(1)
+        if key in palette:
+            return palette[key]
+        other.add(m.group(0))
+        return m.group(0)
+
+    svg = re.sub(r"\{\{\s*([A-Za-z0-9_]+)\s*\}\}", fill, svg)
+    if re.search(r"\{\{\s*mix", svg) or other:
+        warn("left as they are, since they are not icon roles: " + ", ".join(sorted(other | set(re.findall(r"\{\{\s*mix[^}]*\}\}", svg)))))
+    with open(dst, "w") as f:
+        f.write(svg)
+    print(dst)
+
+
+def main(argv):
+    if len(argv) not in (2, 3) or argv[0] not in ("to-tpl", "to-svg"):
+        print(__doc__.strip(), file=sys.stderr)
+        return 1
+    mode, src = argv[0], argv[1]
+    if mode == "to-tpl":
+        dst = argv[2] if len(argv) == 3 else re.sub(r"\.svg$", "", src) + ".svg.tpl"
+        to_tpl(src, dst)
+    else:
+        dst = argv[2] if len(argv) == 3 else re.sub(r"\.tpl$", "", src)
+        if dst == src:
+            dst = src + ".svg"
+        to_svg(src, dst)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -1,0 +1,606 @@
+{
+ "roles": [
+  "icon_main",
+  "icon_main_end",
+  "icon_mark",
+  "icon_paper",
+  "icon_body",
+  "icon_edge",
+  "icon_ink",
+  "icon_shadow",
+  "icon_contrast",
+  "icon_red",
+  "icon_orange"
+ ],
+ "palettes": [
+  {
+   "slug": "design",
+   "name": "Design colors",
+   "mode": "dark",
+   "background": "#1a1b26",
+   "roles": {
+    "icon_main": "#7aa2f7",
+    "icon_main_end": "#8faef6",
+    "icon_mark": "#bb9af7",
+    "icon_paper": "#c0caf5",
+    "icon_body": "#1a1b26",
+    "icon_edge": "#414868",
+    "icon_ink": "#565f89",
+    "icon_shadow": "#0e0e14",
+    "icon_contrast": "#0e0e15",
+    "icon_red": "#f7768e",
+    "icon_orange": "#eb927b"
+   }
+  },
+  {
+   "slug": "aether",
+   "name": "Aether",
+   "mode": "dark",
+   "background": "#121212",
+   "roles": {
+    "icon_main": "#b96564",
+    "icon_main_end": "#ce9393",
+    "icon_mark": "#d8ce8d",
+    "icon_paper": "#ffffff",
+    "icon_body": "#121212",
+    "icon_edge": "#9e9e9e",
+    "icon_ink": "#bfbfbf",
+    "icon_shadow": "#090909",
+    "icon_contrast": "#090909",
+    "icon_red": "#b1753f",
+    "icon_orange": "#bd8a5c"
+   }
+  },
+  {
+   "slug": "anduril-bluechip",
+   "name": "Anduril Bluechip",
+   "mode": "dark",
+   "background": "#0a0b0c",
+   "roles": {
+    "icon_main": "#3d7bff",
+    "icon_main_end": "#729ef9",
+    "icon_mark": "#ba9f80",
+    "icon_paper": "#efeeea",
+    "icon_body": "#0a0b0c",
+    "icon_edge": "#4d4f52",
+    "icon_ink": "#77787a",
+    "icon_shadow": "#020202",
+    "icon_contrast": "#020202",
+    "icon_red": "#d8414f",
+    "icon_orange": "#d08a55"
+   }
+  },
+  {
+   "slug": "catppuccin",
+   "name": "Catppuccin",
+   "mode": "dark",
+   "background": "#1e1e2e",
+   "roles": {
+    "icon_main": "#89b4fa",
+    "icon_main_end": "#9dbef8",
+    "icon_mark": "#cba6f7",
+    "icon_paper": "#cdd6f4",
+    "icon_body": "#1e1e2e",
+    "icon_edge": "#585b70",
+    "icon_ink": "#6c7086",
+    "icon_shadow": "#101019",
+    "icon_contrast": "#101019",
+    "icon_red": "#f38ba8",
+    "icon_orange": "#f6b6ab"
+   }
+  },
+  {
+   "slug": "catppuccin-latte",
+   "name": "Catppuccin Latte",
+   "mode": "light",
+   "background": "#eff1f5",
+   "roles": {
+    "icon_main": "#1e66f5",
+    "icon_main_end": "#5d90f5",
+    "icon_mark": "#8839ef",
+    "icon_paper": "#eff1f5",
+    "icon_body": "#dce0e8",
+    "icon_edge": "#acb0be",
+    "icon_ink": "#9ca0b0",
+    "icon_shadow": "#aeb0bc",
+    "icon_contrast": "#4c4f69",
+    "icon_red": "#d20f39",
+    "icon_orange": "#d84e2b"
+   }
+  },
+  {
+   "slug": "ethereal",
+   "name": "Ethereal",
+   "mode": "dark",
+   "background": "#060b1e",
+   "roles": {
+    "icon_main": "#7d82d9",
+    "icon_main_end": "#a499cc",
+    "icon_mark": "#e9bb4f",
+    "icon_paper": "#ffcead",
+    "icon_body": "#060b1e",
+    "icon_edge": "#6d7db6",
+    "icon_ink": "#6d7db6",
+    "icon_shadow": "#030610",
+    "icon_contrast": "#030610",
+    "icon_red": "#ed5b5a",
+    "icon_orange": "#eb8b54"
+   }
+  },
+  {
+   "slug": "everforest",
+   "name": "Everforest",
+   "mode": "dark",
+   "background": "#2d353b",
+   "roles": {
+    "icon_main": "#7fbbb3",
+    "icon_main_end": "#98beb0",
+    "icon_mark": "#dbbc7f",
+    "icon_paper": "#d3c6aa",
+    "icon_body": "#2d353b",
+    "icon_edge": "#475258",
+    "icon_ink": "#4f585e",
+    "icon_shadow": "#181d20",
+    "icon_contrast": "#181d20",
+    "icon_red": "#e67e80",
+    "icon_orange": "#e09d7f"
+   }
+  },
+  {
+   "slug": "flexoki-light",
+   "name": "Flexoki Light",
+   "mode": "light",
+   "background": "#fffcf0",
+   "roles": {
+    "icon_main": "#205ea6",
+    "icon_main_end": "#638dbc",
+    "icon_mark": "#d0a215",
+    "icon_paper": "#fffcf0",
+    "icon_body": "#e6e4d9",
+    "icon_edge": "#b7b5ac",
+    "icon_ink": "#878580",
+    "icon_shadow": "#a3a199",
+    "icon_contrast": "#100f0f",
+    "icon_red": "#d14d41",
+    "icon_orange": "#d0772b"
+   }
+  },
+  {
+   "slug": "frutiger-aero",
+   "name": "Frutiger Aero",
+   "mode": "dark",
+   "background": "#00071a",
+   "roles": {
+    "icon_main": "#4c6eff",
+    "icon_main_end": "#7a94fe",
+    "icon_mark": "#ffc73d",
+    "icon_paper": "#e4ecfd",
+    "icon_body": "#00071a",
+    "icon_edge": "#5b5f64",
+    "icon_ink": "#a4acbd",
+    "icon_shadow": "#00040d",
+    "icon_contrast": "#00040d",
+    "icon_red": "#ff5b52",
+    "icon_orange": "#ff9838"
+   }
+  },
+  {
+   "slug": "gfl",
+   "name": "Gfl",
+   "mode": "dark",
+   "background": "#1e1e2e",
+   "roles": {
+    "icon_main": "#89b4fa",
+    "icon_main_end": "#a1c1f9",
+    "icon_mark": "#cba6f7",
+    "icon_paper": "#dae0f7",
+    "icon_body": "#1e1e2e",
+    "icon_edge": "#45475a",
+    "icon_ink": "#9aa1b7",
+    "icon_shadow": "#0f0f17",
+    "icon_contrast": "#0f0f17",
+    "icon_red": "#f38ba8",
+    "icon_orange": "#f59cb5"
+   }
+  },
+  {
+   "slug": "gruvbox",
+   "name": "Gruvbox",
+   "mode": "dark",
+   "background": "#282828",
+   "roles": {
+    "icon_main": "#7daea3",
+    "icon_main_end": "#97b3a0",
+    "icon_mark": "#d8a657",
+    "icon_paper": "#d4be98",
+    "icon_body": "#282828",
+    "icon_edge": "#665c54",
+    "icon_ink": "#7c6f64",
+    "icon_shadow": "#161616",
+    "icon_contrast": "#161616",
+    "icon_red": "#ea6962",
+    "icon_orange": "#e1875c"
+   }
+  },
+  {
+   "slug": "hackerman",
+   "name": "Hackerman",
+   "mode": "dark",
+   "background": "#0b0c16",
+   "roles": {
+    "icon_main": "#82fb9c",
+    "icon_main_end": "#9dfaba",
+    "icon_mark": "#7cf8f7",
+    "icon_paper": "#ddf7ff",
+    "icon_body": "#0b0c16",
+    "icon_edge": "#2d3450",
+    "icon_ink": "#6a6e95",
+    "icon_shadow": "#06060c",
+    "icon_contrast": "#06060c",
+    "icon_red": "#50f872",
+    "icon_orange": "#50f7a3"
+   }
+  },
+  {
+   "slug": "jade-horse",
+   "name": "Jade Horse",
+   "mode": "dark",
+   "background": "#142620",
+   "roles": {
+    "icon_main": "#8bcbb1",
+    "icon_main_end": "#a9d9c5",
+    "icon_mark": "#cfbce0",
+    "icon_paper": "#f0faf4",
+    "icon_body": "#142620",
+    "icon_edge": "#64887b",
+    "icon_ink": "#91ad9f",
+    "icon_shadow": "#0a1713",
+    "icon_contrast": "#0a1713",
+    "icon_red": "#d88d91",
+    "icon_orange": "#d2ab8d"
+   }
+  },
+  {
+   "slug": "kanagawa",
+   "name": "Kanagawa",
+   "mode": "dark",
+   "background": "#1f1f28",
+   "roles": {
+    "icon_main": "#7e9cd8",
+    "icon_main_end": "#9aaecf",
+    "icon_mark": "#938aa9",
+    "icon_paper": "#dcd7ba",
+    "icon_body": "#1f1f28",
+    "icon_edge": "#54546d",
+    "icon_ink": "#727169",
+    "icon_shadow": "#111116",
+    "icon_contrast": "#111116",
+    "icon_red": "#c34043",
+    "icon_orange": "#c17158"
+   }
+  },
+  {
+   "slug": "last-horizon",
+   "name": "Last Horizon",
+   "mode": "dark",
+   "background": "#0c0b0c",
+   "roles": {
+    "icon_main": "#b59790",
+    "icon_main_end": "#c3aca7",
+    "icon_mark": "#a9a5a6",
+    "icon_paper": "#e2dddc",
+    "icon_body": "#0c0b0c",
+    "icon_edge": "#584e51",
+    "icon_ink": "#584e51",
+    "icon_shadow": "#060606",
+    "icon_contrast": "#060606",
+    "icon_red": "#c38b7b",
+    "icon_orange": "#6b5e73"
+   }
+  },
+  {
+   "slug": "lumon",
+   "name": "Lumon",
+   "mode": "dark",
+   "background": "#16242d",
+   "roles": {
+    "icon_main": "#8bc9eb",
+    "icon_main_end": "#aad8f1",
+    "icon_mark": "#8395a7",
+    "icon_paper": "#f2fcff",
+    "icon_body": "#16242d",
+    "icon_edge": "#304860",
+    "icon_ink": "#4d86b0",
+    "icon_shadow": "#0b1216",
+    "icon_contrast": "#0b1216",
+    "icon_red": "#4d86b0",
+    "icon_orange": "#8bc9eb"
+   }
+  },
+  {
+   "slug": "lupine",
+   "name": "Lupine",
+   "mode": "light",
+   "background": "#fafafa",
+   "roles": {
+    "icon_main": "#3264eb",
+    "icon_main_end": "#6e91ef",
+    "icon_mark": "#b363ff",
+    "icon_paper": "#fafafa",
+    "icon_body": "#f5f5f5",
+    "icon_edge": "#9e9e9e",
+    "icon_ink": "#757575",
+    "icon_shadow": "#a5a5a5",
+    "icon_contrast": "#212121",
+    "icon_red": "#c900c4",
+    "icon_orange": "#026fde"
+   }
+  },
+  {
+   "slug": "matte-black",
+   "name": "Matte Black",
+   "mode": "dark",
+   "background": "#121212",
+   "roles": {
+    "icon_main": "#e68e0d",
+    "icon_main_end": "#da9c42",
+    "icon_mark": "#797979",
+    "icon_paper": "#bebebe",
+    "icon_body": "#121212",
+    "icon_edge": "#333333",
+    "icon_ink": "#555555",
+    "icon_shadow": "#090909",
+    "icon_contrast": "#090909",
+    "icon_red": "#d35f5f",
+    "icon_orange": "#c63d3d"
+   }
+  },
+  {
+   "slug": "miasma",
+   "name": "Miasma",
+   "mode": "dark",
+   "background": "#222222",
+   "roles": {
+    "icon_main": "#78824b",
+    "icon_main_end": "#8e9569",
+    "icon_mark": "#bb7744",
+    "icon_paper": "#c2c2b0",
+    "icon_body": "#222222",
+    "icon_edge": "#666666",
+    "icon_ink": "#555555",
+    "icon_shadow": "#121212",
+    "icon_contrast": "#121212",
+    "icon_red": "#685742",
+    "icon_orange": "#8d6242"
+   }
+  },
+  {
+   "slug": "nord",
+   "name": "Nord",
+   "mode": "dark",
+   "background": "#2e3440",
+   "roles": {
+    "icon_main": "#81a1c1",
+    "icon_main_end": "#9bb3cd",
+    "icon_mark": "#ebcb8b",
+    "icon_paper": "#d8dee9",
+    "icon_body": "#2e3440",
+    "icon_edge": "#4c566a",
+    "icon_ink": "#667080",
+    "icon_shadow": "#191c23",
+    "icon_contrast": "#191c23",
+    "icon_red": "#bf616a",
+    "icon_orange": "#d5967a"
+   }
+  },
+  {
+   "slug": "retro-82",
+   "name": "Retro 82",
+   "mode": "dark",
+   "background": "#05182e",
+   "roles": {
+    "icon_main": "#faa968",
+    "icon_main_end": "#f9b87c",
+    "icon_mark": "#3f8f8a",
+    "icon_paper": "#f6dcac",
+    "icon_body": "#05182e",
+    "icon_edge": "#2a6b78",
+    "icon_ink": "#3f8f8a",
+    "icon_shadow": "#020c17",
+    "icon_contrast": "#020c17",
+    "icon_red": "#f85525",
+    "icon_orange": "#faa968"
+   }
+  },
+  {
+   "slug": "ristretto",
+   "name": "Ristretto",
+   "mode": "dark",
+   "background": "#2c2525",
+   "roles": {
+    "icon_main": "#f38d70",
+    "icon_main_end": "#efa490",
+    "icon_mark": "#f9cc6c",
+    "icon_paper": "#e6d9db",
+    "icon_body": "#2c2525",
+    "icon_edge": "#72696a",
+    "icon_ink": "#72696a",
+    "icon_shadow": "#181414",
+    "icon_contrast": "#181414",
+    "icon_red": "#fd6883",
+    "icon_orange": "#fb9a77"
+   }
+  },
+  {
+   "slug": "rose-pine",
+   "name": "Rose Pine",
+   "mode": "light",
+   "background": "#faf4ed",
+   "roles": {
+    "icon_main": "#56949f",
+    "icon_main_end": "#87b1b6",
+    "icon_mark": "#907aa9",
+    "icon_paper": "#faf4ed",
+    "icon_body": "#f2e9e1",
+    "icon_edge": "#cecacd",
+    "icon_ink": "#9893a5",
+    "icon_shadow": "#b9b3bd",
+    "icon_contrast": "#575279",
+    "icon_red": "#b4637a",
+    "icon_orange": "#cf8057"
+   }
+  },
+  {
+   "slug": "solitude",
+   "name": "Solitude",
+   "mode": "dark",
+   "background": "#101315",
+   "roles": {
+    "icon_main": "#798186",
+    "icon_main_end": "#868f94",
+    "icon_mark": "#c9c2b4",
+    "icon_paper": "#a5aeb4",
+    "icon_body": "#101315",
+    "icon_edge": "#4b4e55",
+    "icon_ink": "#4b4e55",
+    "icon_shadow": "#080a0b",
+    "icon_contrast": "#080a0b",
+    "icon_red": "#565d60",
+    "icon_orange": "#d9dbdc"
+   }
+  },
+  {
+   "slug": "starship",
+   "name": "Starship",
+   "mode": "dark",
+   "background": "#1c1c1e",
+   "roles": {
+    "icon_main": "#ff9f0a",
+    "icon_main_end": "#ffbc54",
+    "icon_mark": "#ff8fa3",
+    "icon_paper": "#ffffff",
+    "icon_body": "#1c1c1e",
+    "icon_edge": "#8e8e93",
+    "icon_ink": "#98989d",
+    "icon_shadow": "#0e0e10",
+    "icon_contrast": "#0e0e10",
+    "icon_red": "#ff5f4a",
+    "icon_orange": "#ff6a3d"
+   }
+  },
+  {
+   "slug": "tokyo-night",
+   "name": "Tokyo Night",
+   "mode": "dark",
+   "background": "#1a1b26",
+   "roles": {
+    "icon_main": "#7aa2f7",
+    "icon_main_end": "#8faef6",
+    "icon_mark": "#bb9af7",
+    "icon_paper": "#c0caf5",
+    "icon_body": "#1a1b26",
+    "icon_edge": "#414868",
+    "icon_ink": "#565f89",
+    "icon_shadow": "#0e0e14",
+    "icon_contrast": "#0e0e14",
+    "icon_red": "#f7768e",
+    "icon_orange": "#eb927b"
+   }
+  },
+  {
+   "slug": "vantablack",
+   "name": "Vantablack",
+   "mode": "dark",
+   "background": "#000000",
+   "roles": {
+    "icon_main": "#8d8d8d",
+    "icon_main_end": "#afafaf",
+    "icon_mark": "#bdbdbd",
+    "icon_paper": "#ffffff",
+    "icon_body": "#000000",
+    "icon_edge": "#7a7a7a",
+    "icon_ink": "#505050",
+    "icon_shadow": "#070707",
+    "icon_contrast": "#070707",
+    "icon_red": "#a4a4a4",
+    "icon_orange": "#b9b9b9"
+   }
+  },
+  {
+   "slug": "wallhaven-eov99l",
+   "name": "Wallhaven Eov99l",
+   "mode": "dark",
+   "background": "#141114",
+   "roles": {
+    "icon_main": "#ff9b66",
+    "icon_main_end": "#ffb994",
+    "icon_mark": "#c09ef5",
+    "icon_paper": "#ffffff",
+    "icon_body": "#141114",
+    "icon_edge": "#766974",
+    "icon_ink": "#bfbfbf",
+    "icon_shadow": "#0a090a",
+    "icon_contrast": "#0a090a",
+    "icon_red": "#ff637e",
+    "icon_orange": "#ff7a91"
+   }
+  },
+  {
+   "slug": "wallhaven-eov99l-uw",
+   "name": "Wallhaven Eov99l Uw",
+   "mode": "dark",
+   "background": "#121212",
+   "roles": {
+    "icon_main": "#b96564",
+    "icon_main_end": "#ce9393",
+    "icon_mark": "#d8ce8d",
+    "icon_paper": "#ffffff",
+    "icon_body": "#121212",
+    "icon_edge": "#9e9e9e",
+    "icon_ink": "#bfbfbf",
+    "icon_shadow": "#090909",
+    "icon_contrast": "#090909",
+    "icon_red": "#b1753f",
+    "icon_orange": "#bd8a5c"
+   }
+  },
+  {
+   "slug": "wallhaven-g87mrl",
+   "name": "Wallhaven G87mrl",
+   "mode": "dark",
+   "background": "#000000",
+   "roles": {
+    "icon_main": "#627a96",
+    "icon_main_end": "#8b9db0",
+    "icon_mark": "#ff6e92",
+    "icon_paper": "#ebedec",
+    "icon_body": "#000000",
+    "icon_edge": "#686163",
+    "icon_ink": "#abadad",
+    "icon_shadow": "#000000",
+    "icon_contrast": "#000000",
+    "icon_red": "#fe506f",
+    "icon_orange": "#fe6a85"
+   }
+  },
+  {
+   "slug": "white",
+   "name": "White",
+   "mode": "light",
+   "background": "#ffffff",
+   "roles": {
+    "icon_main": "#1a1a1a",
+    "icon_main_end": "#5f5f5f",
+    "icon_mark": "#404040",
+    "icon_paper": "#ffffff",
+    "icon_body": "#c0c0c0",
+    "icon_edge": "#808080",
+    "icon_ink": "#c0c0c0",
+    "icon_shadow": "#9f9f9f",
+    "icon_contrast": "#000000",
+    "icon_red": "#2a2a2a",
+    "icon_orange": "#4a4a4a"
+   }
+  }
+ ]
+}
